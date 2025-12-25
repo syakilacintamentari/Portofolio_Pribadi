@@ -1,0 +1,359 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+/* Navigasi */
+.navigasi {
+    background-color: #72383d;
+    color: #efe9e1;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo h2 {
+    font-weight: 600;
+}
+
+.menu ul {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: #efe9e1;
+    border-radius: 100px;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+}
+
+.menu ul li a:hover,
+.menu ul li a.active {
+    color: #322d29;
+    background-color: #efe9e1;
+    font-style: italic;
+}
+
+/* Home Section */
+.home {
+    background-color: #d1c7bd;
+    color: #322d29;
+    text-align: center;
+    min-height: 100vh;
+    padding-top: 120px;
+}
+
+.home img {
+    border-radius: 30%;
+    height: 250px;
+    width: 250px;
+    border: 6px dashed #72383d;
+    margin-top: 20px;
+}
+
+/* Animasi nama */
+.home h1 {
+    margin-top: 20px;
+    font-size: 50px;
+}
+
+.home h1 span::before {
+    content: 'Syakila Cinta Mentari';
+    color: #322d29;
+    animation: gerak 10s forwards;
+}
+
+@keyframes gerak {
+    0%   { content: 'Syakila'; }
+    25%  { content: 'Cinta'; }
+    50%  { content: 'Mentari'; }
+    75%  { content: 'Full Name:'; }
+    100% { content: 'Syakila Cinta Mentari'; }
+}
+
+.home p {
+    width: 80%;
+    margin: 10px auto;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.home p::first-letter {
+    color: #72383d;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* About Section */
+.about {
+    background-color: #efe9e1;
+    color: #322d29;
+    padding: 100px 40px;
+    min-height: 100vh;
+}
+
+.about h2 {
+    text-align: center;
+    color: #72383d;
+    font-size: 32px;
+    margin-bottom: 50px;
+}
+
+.about-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.about-img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 6px double #72383d;
+    object-fit: cover;
+}
+
+.about-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about h3 {
+    color: #72383d;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.about p, .about ul {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.about ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .navigasi {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .home img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .home h1 {
+        font-size: 28px;
+    }
+
+    .about-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .about-img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .about-content {
+        text-align: left;
+        padding: 0 10px;
+    }
+}
+
+/* Portofolio*/
+.portofolio {
+    background-color: #d1c7bd;
+    color: #322d29;
+    padding: 100px 40px;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.portofolio h2 {
+    color: #72383d;
+    font-size: 32px;
+    margin-bottom: 50px;
+}
+
+.portofolio-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.project-card {
+    background-color: #efe9e1;
+    border: 3px solid #72383d;
+    border-radius: 12px;
+    width: 300px;
+    padding: 20px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.project-card h3 {
+    color: #72383d;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Efek hover */
+.project-card:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .portofolio-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .project-card {
+        width: 90%;
+    }
+}
+
+/*Contact section*/
+.contact {
+    background-color: #efe9e1;
+    color: #322d29;
+    padding: 100px 40px;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #72383d;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.contact-subtitle {
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: center;
+}
+
+.contact-form {
+    background-color: #d1c7bd;
+    border: 3px solid #72383d;
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    text-align: left;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #322d29;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 2px solid #72383d;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #322d29;
+    background-color: #f6f3ef;
+}
+
+.contact-form button {
+    background-color: #72383d;
+    color: #efe9e1;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.contact-form button:hover {
+    background-color: #322d29;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .contact {
+        padding: 60px 20px;
+    }
+
+    .contact-form {
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+footer{
+    background: #72383d ;
+    color: #efe9e1;
+    padding: 20px;
+    text-align: center;
+}
